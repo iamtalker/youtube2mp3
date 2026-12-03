@@ -10,7 +10,7 @@
 - 앱 안에서 yt-dlp 업데이트
 
 ## 요구 사항
-- Android 8.0 이상, arm64-v8a 또는 x86_64 기기
+- Android 8.0 이상, arm64-v8a 기기 (APK 약 54MB)
 
 ## 사용법
 1. 직접 빌드한 APK를 휴대폰에 설치합니다("출처를 알 수 없는 앱" 허용 필요). 저장소에는 APK가 들어 있지 않습니다.
@@ -29,7 +29,7 @@ JDK 17과 Android SDK(API 36)가 필요합니다. `ANDROID_HOME`을 설정하거
 .\gradlew.bat testDebugUnitTest assembleDebug
 ```
 
-결과: `app/build/outputs/apk/debug/app-debug.apk` (디버그 서명)
+결과: `app/build/outputs/apk/debug/app-debug.apk` (디버그 서명, arm64 전용). x86_64 에뮬레이터용은 `-Pabi=x86_64`를 붙여 빌드합니다.
 
 ## 구조
 `app/src/main/java/com/example/share2mp3/`
@@ -42,7 +42,7 @@ JDK 17과 Android SDK(API 36)가 필요합니다. `ANDROID_HOME`을 설정하거
 | `Links.kt` | 링크 추출, 오류 문구 정리 |
 
 ## 검증 상태
-단위 테스트와 Android 14 에뮬레이터에서 확인했습니다. 실제 휴대폰, 유튜브 앱의 공유 메뉴, 긴 영상은 아직 확인하지 않았습니다.
+단위 테스트와 Android 14 에뮬레이터(x86_64 빌드)에서 확인했습니다. arm64 빌드는 에뮬레이터의 ARM 변환에서 FFmpeg가 실행되지 않아 변환을 확인하지 못했습니다. 실제 휴대폰, 유튜브 앱의 공유 메뉴, 긴 영상은 아직 확인하지 않았습니다.
 
 ## 사용한 오픈소스
 [youtubedl-android](https://github.com/yausername/youtubedl-android)(GPL-3.0), [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org/)

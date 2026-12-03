@@ -22,5 +22,8 @@ JAVA_HOME(JDK 17), ANDROID_HOME 설정됨. youtubedl-android 0.18.1 (library, ff
 ## 수정한 결함
 업데이트 전 초기화 누락, 서비스 종료 경쟁 조건, 진행 콜백 인자 오류, 실패 알림에 경고만 표시
 
+## APK 크기 축소 (2026-12-03)
+arm64 전용으로 변경(105MB → 54MB). arm64 빌드는 설치만 확인. 에뮬레이터 ARM 변환에서 FFmpeg 링크 오류(CANNOT LINK EXECUTABLE ... ndk_translation)로 변환 실패, 실제 휴대폰 확인 필요.
+
 ## 미검증
 실제 휴대폰, 유튜브 앱의 공유 메뉴(am start로 대체), 긴 영상, 알림 권한 대화상자(adb로 부여)
