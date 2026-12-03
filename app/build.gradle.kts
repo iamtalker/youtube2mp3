@@ -11,8 +11,8 @@ android {
         applicationId = "com.example.share2mp3"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         // 에뮬레이터 시험은 -Pabi=x86_64
         ndk { abiFilters += (findProperty("abi") as String? ?: "arm64-v8a") }
     }

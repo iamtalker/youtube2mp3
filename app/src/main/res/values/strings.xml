@@ -15,4 +15,12 @@
     <string name="done_title">MP3 다운로드 완료</string>
     <string name="failed_title">MP3 다운로드 실패</string>
     <string name="progress_text">진행 중</string>
+    <string name="stage_prepare">영상 정보 확인 중</string>
+    <string name="stage_download">내려받는 중</string>
+    <string name="stage_convert">MP3 변환 중</string>
+    <string name="stage_save">폴더에 저장 중</string>
+    <string name="cancel">취소</string>
+    <string name="canceled">사용자가 취소했습니다.</string>
+    <string name="stalled">%1$d분 동안 진행이 없어 중단했습니다.</string>
+    <string name="diagnosis">단계: %1$s\n마지막 출력: %2$s\n임시 파일: %3$s</string>
 </resources>
