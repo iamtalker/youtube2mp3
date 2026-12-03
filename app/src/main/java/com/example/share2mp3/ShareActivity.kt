@@ -26,6 +26,7 @@ class ShareActivity : Activity() {
             finish()
             return
         }
+        publishShareShortcut(this)
         startForegroundService(Intent(this, DownloadService::class.java).putExtra(DownloadService.EXTRA_URL, url))
         Toast.makeText(this, R.string.download_queued, Toast.LENGTH_SHORT).show()
         finish()

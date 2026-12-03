@@ -11,8 +11,8 @@ android {
         applicationId = "com.example.share2mp3"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
         // 에뮬레이터 시험은 -Pabi=x86_64
         ndk { abiFilters += (findProperty("abi") as String? ?: "arm64-v8a") }
     }
@@ -29,4 +29,5 @@ dependencies {
     implementation("io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1")
     implementation("androidx.documentfile:documentfile:1.0.1")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20231013") // android.jar only has stubs
 }

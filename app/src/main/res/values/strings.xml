@@ -23,4 +23,11 @@
     <string name="canceled">사용자가 취소했습니다.</string>
     <string name="stalled">%1$d분 동안 진행이 없어 중단했습니다.</string>
     <string name="diagnosis">단계: %1$s\n마지막 출력: %2$s\n임시 파일: %3$s</string>
+    <string name="app_version">앱 버전 %1$s</string>
+    <string name="check_update">앱 업데이트 확인</string>
+    <string name="install_update">새 버전 %1$s 받아서 설치</string>
+    <string name="auto_check">새 버전 자동 확인</string>
+    <string name="app_updated">앱이 %1$s 로 업데이트되었습니다</string>
+    <string name="shortcut_label">MP3 저장</string>
+    <string name="stage_engine">다운로드 엔진 업데이트 확인 중</string>
 </resources>

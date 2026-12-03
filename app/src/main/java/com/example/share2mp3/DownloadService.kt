@@ -19,8 +19,10 @@ import com.yausername.youtubedl_android.YoutubeDLRequest
 import com.yausername.ffmpeg.FFmpeg
 import java.io.File
 import java.util.concurrent.Executors
+import java.util.concurrent.FutureTask
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.concurrent.thread
 
 class DownloadService : Service() {
     private val executor = Executors.newSingleThreadExecutor()
@@ -70,6 +72,7 @@ class DownloadService : Service() {
     private fun process(url: String) {
         val jobDir = File(cacheDir, "job-${System.nanoTime()}")
         var target: DocumentFile? = null
+        updateEngineIfDue()
         val id = jobDir.name
         stage = Stage.PREPARE
         percent = 0
@@ -144,6 +147,21 @@ class DownloadService : Service() {
         }
     }
 
+    /** Keeps yt-dlp current without the user pressing anything: once a day, and right after an app update. */
+    private fun updateEngineIfDue() {
+        val prefs = getSharedPreferences(MainActivity.PREFS, MODE_PRIVATE)
+        val key = "engineChecked-${Updater.current(this)}"
+        val now = System.currentTimeMillis()
+        if (now - prefs.getLong(key, 0L) < ENGINE_CHECK_MS) return
+        notificationManager.notify(ONGOING_ID, notification(getString(R.string.progress_title), getString(R.string.stage_engine), true))
+        // The library sets no network timeout, so do not let a hung check block the download.
+        val update = FutureTask { YoutubeDL.getInstance().updateYoutubeDL(applicationContext, YoutubeDL.UpdateChannel.STABLE) }
+        thread(isDaemon = true) { update.run() }
+        runCatching { update.get(60, TimeUnit.SECONDS) }
+            .onSuccess { prefs.edit().putLong(key, now).apply() }
+            .onFailure { Log.w("Share2MP3", "engine update failed, using the current one", it) }
+    }
+
     private fun checkAborted() {
         abortReason?.let { error(it) }
     }
@@ -178,7 +196,10 @@ class DownloadService : Service() {
 
     private fun postResult(title: String, text: String) {
         val id = nextNotificationId.incrementAndGet()
-        notificationManager.notify(id, notification(title, text, false))
+        val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        val result = builder(title, text, false).setSmallIcon(android.R.drawable.stat_sys_download_done)
+            .setContentIntent(open).setAutoCancel(true).build()
+        notificationManager.notify(id, result)
     }
 
     private fun notification(title: String, text: String, ongoing: Boolean): Notification =
@@ -194,6 +215,7 @@ class DownloadService : Service() {
     companion object {
         const val EXTRA_URL = "url"
         private const val ACTION_CANCEL = "cancel"
+        private const val ENGINE_CHECK_MS = 24 * 3600_000L
         private const val STALL_LIMIT_MS = 3 * 60_000L
         private const val CHANNEL = "downloads"
         private const val ONGOING_ID = 1
