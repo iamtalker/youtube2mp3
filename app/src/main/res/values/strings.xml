@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Share2MP3</string>
+    <string name="pick_folder">저장 폴더 선택</string>
+    <string name="folder_none">저장 폴더를 선택해 주세요.</string>
+    <string name="update_ytdlp">yt-dlp 업데이트</string>
+    <string name="update_working">yt-dlp 업데이트 중…</string>
+    <string name="update_success">yt-dlp 업데이트 완료</string>
+    <string name="update_failed">yt-dlp 업데이트 실패</string>
+    <string name="no_url">공유한 내용에서 링크를 찾지 못했습니다.</string>
+    <string name="choose_folder_first">먼저 저장 폴더를 선택해 주세요.</string>
+    <string name="folder_permission_lost">저장 폴더 권한이 없어졌습니다. 다시 선택해 주세요.</string>
+    <string name="download_queued">다운로드를 시작했습니다.</string>
+    <string name="channel_name">다운로드</string>
+    <string name="progress_title">MP3 다운로드 중</string>
+    <string name="done_title">MP3 다운로드 완료</string>
+    <string name="failed_title">MP3 다운로드 실패</string>
+    <string name="progress_text">진행 중</string>
+</resources>
