@@ -2,15 +2,20 @@ package com.example.share2mp3
 
 import android.Manifest
 import android.app.Activity
+import android.app.AlertDialog
+import android.content.ClipboardManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.text.InputType
 import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
+import android.widget.EditText
 import android.widget.ProgressBar
+import android.widget.ScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -37,6 +42,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val layout = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(32, 48, 32, 24) }
+        addLinkRows(layout)
         folderLabel = TextView(this).apply { textSize = 18f }
         layout.addView(folderLabel)
         layout.addView(Button(this).apply { text = getString(R.string.pick_folder); setOnClickListener {
@@ -45,13 +51,38 @@ class MainActivity : Activity() {
         layout.addView(Button(this).apply { text = getString(R.string.update_ytdlp); setOnClickListener { updateYtDlp() } })
         addUpdateRows(layout)
         publishShareShortcut(this)
-        setContentView(layout)
+        layout.addView(Button(this).apply { text = getString(R.string.usage); setOnClickListener { showUsage() } })
+        setContentView(ScrollView(this).apply { fitsSystemWindows = true; addView(layout) })
         Updater.justUpdated(this)?.let { Toast.makeText(this, getString(R.string.app_updated, it), Toast.LENGTH_LONG).show() }
         thread { Updater.check(applicationContext) }
         showFolder()
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 10)
         }
+    }
+
+    private fun addLinkRows(layout: LinearLayout) {
+        val input = EditText(this).apply {
+            hint = getString(R.string.link_hint)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
+        }
+        layout.addView(input)
+        layout.addView(Button(this).apply { text = getString(R.string.save_mp3); setOnClickListener {
+            // An empty box means "use the link I copied".
+            val typed = input.text.toString().ifBlank { clipboardText() }
+            val url = firstUrl(typed)
+            if (url == null) Toast.makeText(this@MainActivity, R.string.no_link, Toast.LENGTH_LONG).show()
+            else if (startSaving(this@MainActivity, url)) input.text.clear()
+        } })
+    }
+
+    private fun clipboardText(): String =
+        getSystemService(ClipboardManager::class.java).primaryClip
+            ?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)?.toString().orEmpty()
+
+    private fun showUsage() {
+        AlertDialog.Builder(this).setTitle(R.string.usage).setMessage(R.string.usage_text)
+            .setPositiveButton(android.R.string.ok, null).show()
     }
 
     private fun addUpdateRows(layout: LinearLayout) {
